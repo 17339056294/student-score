@@ -17,4 +17,7 @@ use App\Http\Controllers\ScoreController;
 #    return view('welcome');
 #});
 #
-Route::get('/score',[ScoreController::class,'index']);
+Route::get('/score', [ScoreController::class, 'index'])->name('scores.index');
+Route::post('/score', [ScoreController::class, 'store'])->name('scores.store');
+Route::put('/score/{id}', [ScoreController::class, 'update'])->name('scores.update');
+Route::delete('/score/{id}', [ScoreController::class, 'destroy'])->name('scores.destroy');
